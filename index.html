@@ -1,22 +1,210 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SSC LEARN ADMIN</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSC LEARN ADMIN</title>
 <style>
-:root{--ivory:#F7F3E9;--green:#183D35;--gold:#C5A45D;--ink:#292D2B}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:var(--ivory);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{max-width:1100px;margin:auto;padding:18px}.card{background:white;border:1px solid #e5dfd2;border-radius:12px;padding:18px;margin:12px 0}.login{max-width:420px;margin:10vh auto}.brand,h2{color:var(--green)}.brand{text-align:center;font-size:27px;font-weight:bold}label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;background:white}textarea{min-height:75px}.btn{background:var(--green);color:white;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}.btn.gold{background:var(--gold);color:#211d14}.btn.red{background:#a83227}.btn.light{background:#eee9de;color:var(--green)}.full{width:100%;margin-top:16px}header{background:var(--green);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}.nav{display:flex;gap:7px;overflow:auto;padding:12px 0}.nav button{white-space:nowrap;border:1px solid #ddd;background:white;color:var(--green);padding:10px;border-radius:8px}.nav button.active{background:var(--green);color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:white;border:1px solid #ddd;border-radius:10px;padding:15px}.stat b{display:block;font-size:24px;color:var(--green)}.small{font-size:12px;color:#666;line-height:1.5}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:600px}td,th{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}th{color:var(--green)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.msg{font-size:13px;color:var(--green);margin-top:10px}.err{color:#b42318}.pill{padding:4px 8px;border-radius:20px;background:#eee;font-size:11px}.pending{background:#fff0c9}.approved{background:#e2f4e7}.rejected{background:#fde7e4}@media(max-width:650px){.grid,.row{grid-template-columns:1fr 1fr}.wrap{padding:10px}}
-</style></head><body>
-<section id="login" class="wrap"><div class="card login"><div class="brand">SSC LEARN ADMIN</div><p class="small" style="text-align:center">Secure administration portal</p><form id="loginForm"><label>Email</label><input id="email" type="email" required><label>Password</label><input id="password" type="password" required><button class="btn full" id="loginBtn">Admin Login</button></form><p id="loginMsg" class="msg"></p></div></section>
-<section id="app" class="hidden"><header><b>SSC LEARN ADMIN</b><button class="btn gold" id="logout">Logout</button></header><main class="wrap"><h2>Admin Dashboard</h2><div id="adminEmail" class="small"></div><nav class="nav"><button class="active" data-tab="home">Overview</button><button data-tab="payments">Payments</button><button data-tab="students">Students</button><button data-tab="chapters">Chapters</button><button data-tab="topics">Topics</button><button data-tab="questions">Questions</button></nav>
-<section id="home" class="tab"><div class="grid"><div class="stat"><b id="nStudents">—</b><span>Students</span></div><div class="stat"><b id="nPending">—</b><span>Pending payments</span></div><div class="stat"><b id="nQuestions">—</b><span>Questions</span></div></div><div class="card"><h3>Important</h3><p class="small">Verify every UTR in your UPI app before approving. Subject IDs: mathematics, reasoning, english, general-awareness.</p></div></section>
+:root{--ivory:#F7F3E9;--green:#183D35;--gold:#C5A45D;--ink:#292D2B}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:var(--ivory);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding:18px}.card{background:white;border:1px solid #e5dfd2;border-radius:12px;padding:18px;margin:12px 0}
+.login{max-width:420px;margin:10vh auto}.brand,h2{color:var(--green)}.brand{text-align:center;font-size:27px;font-weight:bold}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;background:white}
+textarea{min-height:75px}.btn{background:var(--green);color:white;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
+.btn.gold{background:var(--gold);color:#211d14}.btn.red{background:#a83227}.btn.light{background:#eee9de;color:var(--green)}
+.full{width:100%;margin-top:16px}header{background:var(--green);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.nav{display:flex;gap:7px;overflow:auto;padding:12px 0}.nav button{white-space:nowrap;border:1px solid #ddd;background:white;color:var(--green);padding:10px;border-radius:8px}
+.nav button.active{background:var(--green);color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:white;border:1px solid #ddd;border-radius:10px;padding:15px}.stat b{display:block;font-size:24px;color:var(--green)}
+.small{font-size:12px;color:#666;line-height:1.5}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:600px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}th{color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:13px;color:var(--green);margin-top:10px}.err{color:#b42318}.pill{padding:4px 8px;border-radius:20px;background:#eee;font-size:11px}
+.pending{background:#fff0c9}.approved{background:#e2f4e7}.rejected{background:#fde7e4}
+@media(max-width:650px){.grid,.row{grid-template-columns:1fr 1fr}.wrap{padding:10px}}
+</style>
+</head>
+<body>
+<section id="login" class="wrap"><div class="card login"><div class="brand">SSC LEARN ADMIN</div><p class="small" style="text-align:center">Secure administration portal</p>
+<form id="loginForm"><label>Email</label><input id="email" type="email" required><label>Password</label><input id="password" type="password" required><button class="btn full" id="loginBtn">Admin Login</button></form><p id="loginMsg" class="msg"></p></div></section>
+
+<section id="app" class="hidden"><header><b>SSC LEARN ADMIN</b><button class="btn gold" id="logout">Logout</button></header>
+<main class="wrap"><h2>Admin Dashboard</h2><div id="adminEmail" class="small"></div>
+<nav class="nav">
+<button class="active" data-tab="home">Overview</button><button data-tab="payments">Payments</button><button data-tab="students">Students</button>
+<button data-tab="chapters">Chapters</button><button data-tab="topics">Topics</button><button data-tab="questions">Questions</button><button data-tab="announcements">Announcements</button>
+</nav>
+
+<section id="home" class="tab"><div class="grid"><div class="stat"><b id="nStudents">—</b><span>Students</span></div><div class="stat"><b id="nPending">—</b><span>Pending payments</span></div><div class="stat"><b id="nQuestions">—</b><span>Questions</span></div></div>
+<div class="card"><h3>Important</h3><p class="small">Verify every UTR in your UPI app before approving. Subject IDs: mathematics, reasoning, english, general-awareness.</p></div></section>
+
 <section id="payments" class="tab hidden"><div class="card"><h2>Payment requests</h2><div class="tablewrap"><table><thead><tr><th>UTR</th><th>Student UID</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead><tbody id="paymentsRows"></tbody></table></div></div></section>
 <section id="students" class="tab hidden"><div class="card"><h2>Students</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>UID</th><th>Course</th><th>Action</th></tr></thead><tbody id="studentsRows"></tbody></table></div></div></section>
-<section id="chapters" class="tab hidden"><div class="card"><h2>Add chapter</h2><form id="chapterForm"><div class="row"><div><label>Subject ID</label><select id="chSubject"><option>mathematics</option><option>reasoning</option><option>english</option><option>general-awareness</option></select></div><div><label>Chapter name</label><input id="chName" required></div><div><label>Order</label><input id="chOrder" type="number" value="1"></div><div><label>Active</label><select id="chActive"><option value="true">Yes</option><option value="false">No</option></select></div></div><button class="btn full">Save chapter</button></form></div><div class="card"><h2>Existing chapters</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Subject</th><th>ID</th><th>Actions</th></tr></thead><tbody id="chaptersRows"></tbody></table></div></div></section>
-<section id="topics" class="tab hidden"><div class="card"><h2>Add topic</h2><form id="topicForm"><div class="row"><div><label>Subject ID</label><select id="tpSubject"><option>mathematics</option><option>reasoning</option><option>english</option><option>general-awareness</option></select></div><div><label>Chapter</label><select id="tpChapter"></select></div><div><label>Topic name</label><input id="tpName" required></div><div><label>Order</label><input id="tpOrder" type="number" value="1"></div></div><button class="btn full">Save topic</button></form></div><div class="card"><h2>Existing topics</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Chapter ID</th><th>Topic ID</th><th>Actions</th></tr></thead><tbody id="topicsRows"></tbody></table></div></div></section>
-<section id="questions" class="tab hidden"><div class="card"><h2>Add question</h2><form id="questionForm"><div class="row"><div><label>Subject ID</label><select id="qSubject"><option>mathematics</option><option>reasoning</option><option>english</option><option>general-awareness</option></select></div><div><label>Chapter</label><select id="qChapter"></select></div><div><label>Topic</label><select id="qTopic"></select></div><div><label>Order</label><input id="qOrder" type="number" value="1"></div></div><label>Question</label><textarea id="qText" required></textarea><label>Correct answer</label><input id="qAnswer" required><label>Explanation</label><textarea id="qExplanation"></textarea><label>Active</label><select id="qActive"><option value="true">Yes</option><option value="false">No</option></select><button class="btn full">Save question</button></form></div><div class="card"><h2>Bulk upload questions (CSV)</h2><p class="small">CSV headings: subjectId,chapterId,topicId,question,answer,explanation,order,active. Use exact existing chapter and topic document IDs.</p><input id="csv" type="file" accept=".csv"><button class="btn" id="csvUpload" style="margin-top:10px">Upload CSV</button><p id="csvMsg" class="msg"></p></div><div class="card"><h2>Existing questions</h2><div class="tablewrap"><table><thead><tr><th>Question</th><th>Answer</th><th>Topic ID</th><th>Actions</th></tr></thead><tbody id="questionsRows"></tbody></table></div></div></section><p id="appMsg" class="msg"></p></main></section>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
-const config={apiKey:'AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM',authDomain:'ssc-learn-8668f.firebaseapp.com',projectId:'ssc-learn-8668f',storageBucket:'ssc-learn-8668f.firebasestorage.app',messagingSenderId:'544438624841',appId:'1:544438624841:web:036a4cb9c8525ef2269598',measurementId:'G-1G0MVP5076'};firebase.initializeApp(config);const auth=firebase.auth(),db=firebase.firestore();const ADMIN='XIKRGZV5Bue8RJh9fH3Ae4bTRRE2';let data={students:[],payments:[],chapters:[],topics:[],questions:[]};const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function say(s,err=false){$('appMsg').textContent=s;$('appMsg').className='msg'+(err?' err':'')}
-$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){$('loginMsg').textContent=e.message}finally{$('loginBtn').disabled=false}};$('logout').onclick=()=>auth.signOut();auth.onAuthStateChanged(u=>{if(!u){$('app').classList.add('hidden');$('login').classList.remove('hidden');return}if(u.uid!==ADMIN){auth.signOut();$('loginMsg').textContent='This account is not authorised as Admin.';return}$('login').classList.add('hidden');$('app').classList.remove('hidden');$('adminEmail').textContent=u.email||'';refresh()});
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});async function get(col){let s=await db.collection(col).get();return s.docs.map(d=>({id:d.id,...d.data()}))}async function refresh(){say('Loading...');try{[data.students,data.payments,data.chapters,data.topics,data.questions]=await Promise.all(['students','payments','courseChapters','courseTopics','courseQuestions'].map(get));render();say('Data refreshed.')}catch(e){say(e.message,true)}}function render(){$('nStudents').textContent=data.students.length;$('nPending').textContent=data.payments.filter(x=>x.status==='pending').length;$('nQuestions').textContent=data.questions.length;$('paymentsRows').innerHTML=data.payments.map(p=>`<tr><td>${esc(p.utr||p.id)}</td><td>${esc(p.userId)}</td><td>₹${esc(p.amount)}</td><td><span class="pill ${esc(p.status)}">${esc(p.status)}</span></td><td>${p.createdAt?.toDate?.().toLocaleString()||'—'}</td><td>${p.status==='pending'?`<button class="btn" onclick="payment('${esc(p.id)}','approved')">Approve</button> <button class="btn red" onclick="payment('${esc(p.id)}','rejected')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">No payments</td></tr>';$('studentsRows').innerHTML=data.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.id)}</td><td>${s.courseApproved?'Approved':'Not approved'}</td><td><button class="btn" onclick="access('${esc(s.id)}',${!s.courseApproved})">${s.courseApproved?'Revoke':'Grant'} access</button></td></tr>`).join('');$('chaptersRows').innerHTML=data.chapters.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.subjectId)}</td><td>${esc(x.id)}</td><td><button class="btn red" onclick="del('courseChapters','${esc(x.id)}')">Delete</button></td></tr>`).join('');$('topicsRows').innerHTML=data.topics.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.chapterId)}</td><td>${esc(x.id)}</td><td><button class="btn red" onclick="del('courseTopics','${esc(x.id)}')">Delete</button></td></tr>`).join('');$('questionsRows').innerHTML=data.questions.map(x=>`<tr><td>${esc(x.question)}</td><td>${esc(x.answer)}</td><td>${esc(x.topicId)}</td><td><button class="btn red" onclick="del('courseQuestions','${esc(x.id)}')">Delete</button></td></tr>`).join('');fill()}
-async function payment(id,status){if(!confirm('Verify this UTR in your UPI app, then set status to '+status+'?'))return;try{const p=data.payments.find(x=>x.id===id);await db.collection('payments').doc(id).update({status});if(p?.userId)await db.collection('students').doc(p.userId).update({courseApproved:status==='approved'});await refresh()}catch(e){say(e.message,true)}}async function access(uid,v){if(!confirm((v?'Grant':'Revoke')+' course access?'))return;try{await db.collection('students').doc(uid).update({courseApproved:v});await refresh()}catch(e){say(e.message,true)}}async function del(c,id){if(!confirm('Delete this item?'))return;try{await db.collection(c).doc(id).delete();await refresh()}catch(e){say(e.message,true)}}
-function fill(){const c=data.chapters;$('tpChapter').innerHTML=c.filter(x=>x.subjectId===$('tpSubject').value).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');$('qChapter').innerHTML=c.filter(x=>x.subjectId===$('qSubject').value).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');fillTopics()}function fillTopics(){let id=$('qChapter').value;$('qTopic').innerHTML=data.topics.filter(x=>x.chapterId===id).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}$('tpSubject').onchange=fill;$('qSubject').onchange=fill;$('qChapter').onchange=fillTopics;
-$('chapterForm').onsubmit=async e=>{e.preventDefault();try{await db.collection('courseChapters').add({subjectId:$('chSubject').value,name:$('chName').value.trim(),order:Number($('chOrder').value)||0,active:$('chActive').value==='true'});e.target.reset();await refresh()}catch(e){say(e.message,true)}};$('topicForm').onsubmit=async e=>{e.preventDefault();try{await db.collection('courseTopics').add({subjectId:$('tpSubject').value,chapterId:$('tpChapter').value,name:$('tpName').value.trim(),order:Number($('tpOrder').value)||0,active:true});e.target.reset();await refresh()}catch(e){say(e.message,true)}};$('questionForm').onsubmit=async e=>{e.preventDefault();try{await db.collection('courseQuestions').add({subjectId:$('qSubject').value,chapterId:$('qChapter').value,topicId:$('qTopic').value,question:$('qText').value.trim(),answer:$('qAnswer').value.trim(),explanation:$('qExplanation').value.trim(),order:Number($('qOrder').value)||0,active:$('qActive').value==='true'});e.target.reset();await refresh()}catch(e){say(e.message,true)}};
-function parseCSV(t){let rows=[],r=[],f='',q=false;for(let i=0;i<t.length;i++){let c=t[i],n=t[i+1];if(c==='"'&&q&&n==='"'){f+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){r.push(f);f=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;r.push(f);if(r.some(x=>x.trim()))rows.push(r);r=[];f=''}else f+=c}r.push(f);if(r.some(x=>x.trim()))rows.push(r);return rows}$('csvUpload').onclick=async()=>{let file=$('csv').files[0];if(!file){$('csvMsg').textContent='Select a CSV file.';return}try{let rows=parseCSV(await file.text()),heads=rows.shift().map(x=>x.trim()),needed=['subjectId','chapterId','topicId','question','answer','explanation','order','active'];if(needed.some(x=>!heads.includes(x)))throw Error('CSV headings do not match required format.');let batch=db.batch(),count=0;for(let r of rows){let o={};heads.forEach((h,i)=>o[h]=r[i]||'');if(!o.question||!o.answer||!o.chapterId||!o.topicId)throw Error('A row is missing required data.');let ref=db.collection('courseQuestions').doc();batch.set(ref,{subjectId:o.subjectId,chapterId:o.chapterId,topicId:o.topicId,question:o.question,answer:o.answer,explanation:o.explanation,order:Number(o.order)||0,active:String(o.active).toLowerCase()!=='false'});count++;if(count%450===0){await batch.commit();batch=db.batch()}}if(count%450)await batch.commit();$('csvMsg').textContent=count+' questions uploaded.';await refresh()}catch(e){$('csvMsg').textContent='Upload failed: '+e.message}};
-</script></body></html>
+
+<section id="chapters" class="tab hidden">
+<div class="card"><h2>Add chapter</h2><form id="chapterForm"><div class="row">
+<div><label>Subject ID</label><select id="chSubject"><option>mathematics</option><option>reasoning</option><option>english</option><option>general-awareness</option></select></div>
+<div><label>Chapter name</label><input id="chName" required></div><div><label>Order</label><input id="chOrder" type="number" value="1"></div>
+<div><label>Active</label><select id="chActive"><option value="true">Yes</option><option value="false">No</option></select></div></div><button class="btn full">Save chapter</button></form></div>
+<div class="card"><h2>Existing chapters</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Subject</th><th>ID</th><th>Actions</th></tr></thead><tbody id="chaptersRows"></tbody></table></div></div></section>
+
+<section id="topics" class="tab hidden"><div class="card"><h2>Add topic</h2><form id="topicForm"><div class="row">
+<div><label>Subject ID</label><select id="tpSubject"><option>mathematics</option><option>reasoning</option><option>english</option><option>general-awareness</option></select></div>
+<div><label>Chapter</label><select id="tpChapter"></select></div><div><label>Topic name</label><input id="tpName" required></div><div><label>Order</label><input id="tpOrder" type="number" value="1"></div>
+</div><button class="btn full">Save topic</button></form></div>
+<div class="card"><h2>Existing topics</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Chapter ID</th><th>Topic ID</th><th>Actions</th></tr></thead><tbody id="topicsRows"></tbody></table></div></div></section>
+
+<section id="questions" class="tab hidden">
+<div class="card"><h2>Add question</h2><form id="questionForm"><div class="row">
+<div><label>Subject ID</label><select id="qSubject"><option>mathematics</option><option>reasoning</option><option>english</option><option>general-awareness</option></select></div>
+<div><label>Chapter</label><select id="qChapter"></select></div><div><label>Topic</label><select id="qTopic"></select></div><div><label>Order</label><input id="qOrder" type="number" value="1"></div>
+</div><label>Question</label><textarea id="qText" required></textarea><label>Correct answer</label><input id="qAnswer" required><label>Explanation</label><textarea id="qExplanation"></textarea>
+<label>Active</label><select id="qActive"><option value="true">Yes</option><option value="false">No</option></select><button class="btn full">Save question</button></form></div>
+
+<div class="card"><h2>Bulk upload questions to a topic</h2>
+<p class="small">First choose the Subject, Chapter and Topic here. Then upload a CSV containing only these headings: <b>Question,Answer,Explanation,Order</b>. The website will attach every row to the selected topic automatically.</p>
+<div class="row">
+<div><label>Subject</label><select id="bulkSubject"><option value="mathematics">Mathematics</option><option value="reasoning">Reasoning</option><option value="english">English</option><option value="general-awareness">General Awareness</option></select></div>
+<div><label>Chapter</label><select id="bulkChapter"></select></div>
+<div><label>Topic</label><select id="bulkTopic"></select></div>
+</div>
+<label>CSV file</label><input id="csv" type="file" accept=".csv,text/csv">
+<div class="actions"><button class="btn" id="csvUpload">Upload questions to selected topic</button></div><p id="csvMsg" class="msg"></p>
+</div>
+<div class="card"><h2>Existing questions</h2><div class="tablewrap"><table><thead><tr><th>Question</th><th>Answer</th><th>Topic ID</th><th>Actions</th></tr></thead><tbody id="questionsRows"></tbody></table></div></div>
+</section>
+
+<section id="announcements" class="tab hidden">
+<div class="card"><h2>Publish announcement</h2>
+<form id="announcementForm"><label>Announcement title</label><input id="announcementTitle" maxlength="120" required placeholder="Example: New mock test available">
+<label>Announcement message</label><textarea id="announcementMessage" maxlength="2000" required placeholder="Write the notice for students..."></textarea>
+<button class="btn full" id="announcementSave">Publish announcement</button><p id="announcementMsg" class="msg"></p></form>
+</div>
+<div class="card"><h2>Published announcements</h2><div class="tablewrap"><table><thead><tr><th>Title</th><th>Message</th><th>Published</th><th>Actions</th></tr></thead><tbody id="announcementsRows"></tbody></table></div></div>
+</section>
+<p id="appMsg" class="msg"></p></main></section>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const config={apiKey:'AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM',authDomain:'ssc-learn-8668f.firebaseapp.com',projectId:'ssc-learn-8668f',storageBucket:'ssc-learn-8668f.firebasestorage.app',messagingSenderId:'544438624841',appId:'1:544438624841:web:036a4cb9c8525ef2269598',measurementId:'G-1G0MVP5076'};
+firebase.initializeApp(config);
+const auth=firebase.auth(),db=firebase.firestore(),ADMIN='XIKRGZV5Bue8RJh9fH3Ae4bTRRE2';
+let data={students:[],payments:[],chapters:[],topics:[],questions:[],announcements:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(s,err=false){$('appMsg').textContent=s;$('appMsg').className='msg'+(err?' err':'')}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){$('loginMsg').textContent=e.message}finally{$('loginBtn').disabled=false}};
+$('logout').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{if(!u){$('app').classList.add('hidden');$('login').classList.remove('hidden');return}
+if(u.uid!==ADMIN){auth.signOut();$('loginMsg').textContent='This account is not authorised as Admin.';return}
+$('login').classList.add('hidden');$('app').classList.remove('hidden');$('adminEmail').textContent=u.email||'';refresh()});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});
+async function get(col){let s=await db.collection(col).get();return s.docs.map(d=>({id:d.id,...d.data()}))}
+async function refresh(){say('Loading...');try{
+[data.students,data.payments,data.chapters,data.topics,data.questions,data.announcements]=await Promise.all(['students','payments','courseChapters','courseTopics','courseQuestions','announcements'].map(get));
+render();say('Data refreshed.');
+}catch(e){say(e.message,true)}}
+function render(){
+$('nStudents').textContent=data.students.length;$('nPending').textContent=data.payments.filter(x=>x.status==='pending').length;$('nQuestions').textContent=data.questions.length;
+$('paymentsRows').innerHTML=data.payments.map(p=>`<tr><td>${esc(p.utr||p.id)}</td><td>${esc(p.userId)}</td><td>₹${esc(p.amount)}</td><td><span class="pill ${esc(p.status)}">${esc(p.status)}</span></td><td>${p.createdAt?.toDate?.().toLocaleString()||'—'}</td><td>${p.status==='pending'?`<button class="btn" onclick="payment('${esc(p.id)}','approved')">Approve</button> <button class="btn red" onclick="payment('${esc(p.id)}','rejected')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">No payments</td></tr>';
+$('studentsRows').innerHTML=data.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.id)}</td><td>${s.courseApproved?'Approved':'Not approved'}</td><td><button class="btn" onclick="access('${esc(s.id)}',${!s.courseApproved})">${s.courseApproved?'Revoke':'Grant'} access</button></td></tr>`).join('');
+$('chaptersRows').innerHTML=data.chapters.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.subjectId)}</td><td>${esc(x.id)}</td><td><button class="btn red" onclick="del('courseChapters','${esc(x.id)}')">Delete</button></td></tr>`).join('');
+$('topicsRows').innerHTML=data.topics.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.chapterId)}</td><td>${esc(x.id)}</td><td><button class="btn red" onclick="del('courseTopics','${esc(x.id)}')">Delete</button></td></tr>`).join('');
+$('questionsRows').innerHTML=data.questions.map(x=>`<tr><td>${esc(x.question)}</td><td>${esc(x.answer)}</td><td>${esc(x.topicId)}</td><td><button class="btn red" onclick="del('courseQuestions','${esc(x.id)}')">Delete</button></td></tr>`).join('');
+$('announcementsRows').innerHTML=data.announcements.slice().sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)).map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(a.message)}</td><td>${a.createdAt?.toDate?.().toLocaleString()||'—'}</td><td><div class="actions"><button class="btn light" onclick="editAnnouncement('${esc(a.id)}')">Edit</button><button class="btn red" onclick="deleteAnnouncement('${esc(a.id)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4">No announcements yet.</td></tr>';
+fill();
+}
+async function payment(id,status){if(!confirm('Verify this UTR in your UPI app, then set status to '+status+'?'))return;try{const p=data.payments.find(x=>x.id===id);await db.collection('payments').doc(id).update({status});if(p?.userId)await db.collection('students').doc(p.userId).update({courseApproved:status==='approved'});await refresh()}catch(e){say(e.message,true)}}
+async function access(uid,v){if(!confirm((v?'Grant':'Revoke')+' course access?'))return;try{await db.collection('students').doc(uid).update({courseApproved:v});await refresh()}catch(e){say(e.message,true)}}
+async function del(c,id){if(!confirm('Delete this item?'))return;try{await db.collection(c).doc(id).delete();await refresh()}catch(e){say(e.message,true)}}
+function fill(){
+const subject=$('tpSubject').value;
+$('tpChapter').innerHTML=data.chapters.filter(x=>x.subjectId===subject).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+$('qChapter').innerHTML=data.chapters.filter(x=>x.subjectId===$('qSubject').value).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+fillTopics();fillBulkChapters();
+}
+function fillTopics(){let id=$('qChapter').value;$('qTopic').innerHTML=data.topics.filter(x=>x.chapterId===id).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
+function fillBulkChapters(){
+let subject=$('bulkSubject').value,old=$('bulkChapter').value;
+let list=data.chapters.filter(x=>x.subjectId===subject);
+$('bulkChapter').innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+if(list.some(x=>x.id===old))$('bulkChapter').value=old;
+fillBulkTopics();
+}
+function fillBulkTopics(){
+let chapter=$('bulkChapter').value,old=$('bulkTopic').value;
+let list=data.topics.filter(x=>x.chapterId===chapter);
+$('bulkTopic').innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+if(list.some(x=>x.id===old))$('bulkTopic').value=old;
+}
+$('tpSubject').onchange=fill;$('qSubject').onchange=fill;$('qChapter').onchange=fillTopics;
+$('bulkSubject').onchange=fillBulkChapters;$('bulkChapter').onchange=fillBulkTopics;
+
+$('chapterForm').onsubmit=async e=>{e.preventDefault();try{await db.collection('courseChapters').add({subjectId:$('chSubject').value,name:$('chName').value.trim(),order:Number($('chOrder').value)||0,active:$('chActive').value==='true'});e.target.reset();await refresh()}catch(e){say(e.message,true)}};
+$('topicForm').onsubmit=async e=>{e.preventDefault();try{if(!$('tpChapter').value)throw Error('Create/select a chapter first.');await db.collection('courseTopics').add({subjectId:$('tpSubject').value,chapterId:$('tpChapter').value,name:$('tpName').value.trim(),order:Number($('tpOrder').value)||0,active:true});e.target.reset();await refresh()}catch(e){say(e.message,true)}};
+$('questionForm').onsubmit=async e=>{e.preventDefault();try{if(!$('qChapter').value||!$('qTopic').value)throw Error('Select a chapter and topic first.');await db.collection('courseQuestions').add({subjectId:$('qSubject').value,chapterId:$('qChapter').value,topicId:$('qTopic').value,question:$('qText').value.trim(),answer:$('qAnswer').value.trim(),explanation:$('qExplanation').value.trim(),order:Number($('qOrder').value)||0,active:$('qActive').value==='true'});e.target.reset();await refresh()}catch(e){say(e.message,true)}};
+
+function parseCSV(t){
+let rows=[],r=[],f='',q=false;
+for(let i=0;i<t.length;i++){let c=t[i],n=t[i+1];
+if(c==='"'&&q&&n==='"'){f+='"';i++}else if(c==='"')q=!q;
+else if(c===','&&!q){r.push(f);f=''}
+else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;r.push(f);if(r.some(x=>x.trim()))rows.push(r);r=[];f=''}
+else f+=c}
+r.push(f);if(r.some(x=>x.trim()))rows.push(r);return rows;
+}
+$('csvUpload').onclick=async()=>{
+let file=$('csv').files[0],subjectId=$('bulkSubject').value,chapterId=$('bulkChapter').value,topicId=$('bulkTopic').value;
+if(!file){$('csvMsg').textContent='Select a CSV file.';return}
+if(!chapterId||!topicId){$('csvMsg').textContent='Select a chapter and topic first.';return}
+if(!confirm('Upload all questions to the selected topic?'))return;
+$('csvUpload').disabled=true;
+try{
+let rows=parseCSV((await file.text()).replace(/^\uFEFF/,''));if(rows.length<2)throw Error('CSV has no question rows.');
+let heads=rows.shift().map(x=>x.trim().toLowerCase());
+let required=['question','answer','explanation','order'];
+if(required.some(x=>!heads.includes(x)))throw Error('CSV headings must be: Question,Answer,Explanation,Order');
+let batch=db.batch(),count=0;
+for(let r of rows){
+let o={};heads.forEach((h,i)=>o[h]=r[i]??'');
+if(!String(o.question||'').trim()||!String(o.answer||'').trim())throw Error('A row is missing its Question or Answer.');
+let ref=db.collection('courseQuestions').doc();
+batch.set(ref,{subjectId,chapterId,topicId,question:String(o.question).trim(),answer:String(o.answer).trim(),explanation:String(o.explanation||'').trim(),order:Number(o.order)||count+1,active:true});
+count++;
+if(count%450===0){await batch.commit();batch=db.batch()}
+}
+if(count%450)await batch.commit();
+$('csvMsg').textContent=count+' questions uploaded to the selected topic.';$('csv').value='';await refresh();
+}catch(e){$('csvMsg').textContent='Upload failed: '+e.message}
+finally{$('csvUpload').disabled=false}
+};
+
+$('announcementForm').onsubmit=async e=>{
+e.preventDefault();let title=$('announcementTitle').value.trim(),message=$('announcementMessage').value.trim();
+if(!title||!message)return;
+$('announcementSave').disabled=true;
+try{
+await db.collection('announcements').add({title,message,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+e.target.reset();$('announcementMsg').textContent='Announcement published.';await refresh();
+}catch(err){$('announcementMsg').textContent='Publish failed: '+err.message}
+finally{$('announcementSave').disabled=false}
+};
+async function editAnnouncement(id){
+let a=data.announcements.find(x=>x.id===id);if(!a)return;
+let title=prompt('Edit announcement title:',a.title||'');if(title===null)return;
+let message=prompt('Edit announcement message:',a.message||'');if(message===null)return;
+title=title.trim();message=message.trim();if(!title||!message){alert('Title and message cannot be empty.');return}
+try{await db.collection('announcements').doc(id).update({title,message,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await refresh()}catch(e){say(e.message,true)}
+}
+async function deleteAnnouncement(id){
+if(!confirm('Delete this announcement?'))return;
+try{await db.collection('announcements').doc(id).delete();await refresh()}catch(e){say(e.message,true)}
+}
+</script>
+</body>
+</html>
