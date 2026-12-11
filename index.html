@@ -111,8 +111,43 @@ $('topicForm').onsubmit=async e=>{e.preventDefault();if(!selectedCourseId||!$('t
 $('questionForm').onsubmit=async e=>{e.preventDefault();if(!selectedCourseId||!$('qChapter').value||!$('qTopic').value)return alert('Select subject, chapter and topic first.');try{await db.collection('courseQuestions').add({courseId:selectedCourseId,subjectId:$('qSubject').value,chapterId:$('qChapter').value,topicId:$('qTopic').value,question:$('qText').value.trim(),answer:$('qAnswer').value.trim(),explanation:$('qExplanation').value.trim(),order:Number($('qOrder').value)||0,active:$('qActive').value==='true'});e.target.reset();await refresh()}catch(err){say(err.message,true)}};
 async function deleteContentItem(col,id,type){if(!confirm('Delete this '+type+'?'))return;try{if(type==='subject'){const ch=await db.collection('courseChapters').where('courseId','==',selectedCourseId).where('subjectId','==',id).get();if(!ch.empty)throw Error('Delete its chapters first.')}if(type==='chapter'){const t=await db.collection('courseTopics').where('courseId','==',selectedCourseId).where('chapterId','==',id).get();if(!t.empty)throw Error('Delete its topics first.')}if(type==='topic'){const q=await db.collection('courseQuestions').where('courseId','==',selectedCourseId).where('topicId','==',id).get();if(!q.empty)throw Error('Delete its questions first.')}await db.collection(col).doc(id).delete();await refresh()}catch(e){say(e.message,true)}}
 async function editQuestion(id){const q=data.questions.find(x=>x.id===id);if(!q)return;let question=prompt('Edit question:',q.question||'');if(question===null)return;let answer=prompt('Edit correct answer:',q.answer||'');if(answer===null)return;let explanation=prompt('Edit explanation:',q.explanation||'');if(explanation===null)return;let order=Number(prompt('Edit order:',q.order??0));if(!Number.isFinite(order))return alert('Invalid order.');try{await db.collection('courseQuestions').doc(id).update({question:question.trim(),answer:answer.trim(),explanation:explanation.trim(),order});await refresh()}catch(e){say(e.message,true)}}
-function parseCSV(t){let rows=[],r=[],f='',q=false;for(let i=0;i<t.length;i++){let c=t[i],n=t[i+1];if(c==='"'&&q&&n==='"'){f+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){r.push(f);f=''}else if((c==='\\n'||c==='\\r')&&!q){if(c==='\\r'&&n==='\\n')i++;r.push(f);if(r.some(x=>x.trim()))rows.push(r);r=[];f=''}else f+=c}r.push(f);if(r.some(x=>x.trim()))rows.push(r);return rows}
-$('csvUpload').onclick=async()=>{const file=$('csv').files[0],courseId=selectedCourseId,subjectId=$('bulkSubject').value,chapterId=$('bulkChapter').value,topicId=$('bulkTopic').value;if(!file)return $('csvMsg').textContent='Select a CSV file.';if(!courseId||!subjectId||!chapterId||!topicId)return $('csvMsg').textContent='Select subject, chapter and topic.';if(!confirm('Upload all questions to this course and topic?'))return;$('csvUpload').disabled=true;try{let rows=parseCSV((await file.text()).replace(/^\\uFEFF/,''));if(rows.length<2)throw Error('CSV has no question rows.');let heads=rows.shift().map(x=>x.trim().toLowerCase());if(['question','answer','explanation','order'].some(x=>!heads.includes(x)))throw Error('CSV headings must be Question,Answer,Explanation,Order');let batch=db.batch(),count=0;for(const r of rows){let o={};heads.forEach((h,i)=>o[h]=r[i]??'');if(!String(o.question||'').trim()||!String(o.answer||'').trim())throw Error('A row is missing Question or Answer.');const ref=db.collection('courseQuestions').doc();batch.set(ref,{courseId,subjectId,chapterId,topicId,question:String(o.question).trim(),answer:String(o.answer).trim(),explanation:String(o.explanation||'').trim(),order:Number(o.order)||count+1,active:true});count++;if(count%450===0){await batch.commit();batch=db.batch()}}if(count%450)await batch.commit();$('csvMsg').textContent=count+' questions uploaded.';$('csv').value='';await refresh()}catch(e){$('csvMsg').textContent='Upload failed: '+e.message}finally{$('csvUpload').disabled=false}};
+function parseCSV(text) {
+  // Remove a UTF-8 byte-order mark if the spreadsheet added one.
+  text = String(text || '').replace(/^\uFEFF/, '');
+
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (ch === '"' && inQuotes && next === '"') {
+      field += '"';
+      i++;
+    } else if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === ',' && !inQuotes) {
+      row.push(field.trim());
+      field = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && next === '\n') i++;
+      row.push(field.trim());
+      if (row.some(value => value !== '')) rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+
+  row.push(field.trim());
+  if (row.some(value => value !== '')) rows.push(row);
+  return rows;
+}
+$('csvUpload').onclick=async()=>{const file=$('csv').files[0],courseId=selectedCourseId,subjectId=$('bulkSubject').value,chapterId=$('bulkChapter').value,topicId=$('bulkTopic').value;if(!file)return $('csvMsg').textContent='Select a CSV file.';if(!courseId||!subjectId||!chapterId||!topicId)return $('csvMsg').textContent='Select subject, chapter and topic.';if(!confirm('Upload all questions to this course and topic?'))return;$('csvUpload').disabled=true;try{let rows=parseCSV(await file.text());if(rows.length<2)throw Error('CSV has no question rows.');let heads=rows.shift().map(x=>x.trim().toLowerCase());if(['question','answer','explanation','order'].some(x=>!heads.includes(x)))throw Error('CSV headings must be Question,Answer,Explanation,Order');let batch=db.batch(),count=0;for(const r of rows){let o={};heads.forEach((h,i)=>o[h]=r[i]??'');if(!String(o.question||'').trim()||!String(o.answer||'').trim())throw Error('A row is missing Question or Answer.');const ref=db.collection('courseQuestions').doc();batch.set(ref,{courseId,subjectId,chapterId,topicId,question:String(o.question).trim(),answer:String(o.answer).trim(),explanation:String(o.explanation||'').trim(),order:Number(o.order)||count+1,active:true});count++;if(count%450===0){await batch.commit();batch=db.batch()}}if(count%450)await batch.commit();$('csvMsg').textContent=count+' questions uploaded.';$('csv').value='';await refresh()}catch(e){$('csvMsg').textContent='Upload failed: '+e.message}finally{$('csvUpload').disabled=false}};
 function renderPayments(){const f=$('paymentCourseFilter').value||'all',list=data.payments.filter(p=>f==='all'||p.courseId===f);$('paymentsRows').innerHTML=list.map(p=>`<tr><td>${esc(p.utr||p.id)}</td><td>${esc(p.userId)}</td><td>${esc(courseName(p.courseId))}</td><td>₹${esc(p.amount)}</td><td><span class="pill ${esc(p.status)}">${esc(p.status)}</span></td><td>${p.createdAt?.toDate?.().toLocaleString()||'—'}</td><td>${p.status==='pending'?`<button class="btn" onclick="payment('${esc(p.id)}','approved')">Approve</button> <button class="btn red" onclick="payment('${esc(p.id)}','rejected')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7">No payments</td></tr>'}
 $('paymentCourseFilter').onchange=renderPayments;
 async function payment(id,status){if(!confirm('Verify this UTR in your UPI app, then '+status+' this payment?'))return;try{const p=data.payments.find(x=>x.id===id);await db.collection('payments').doc(id).update({status,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});if(p&&p.userId&&p.courseId){const accessId=p.userId+'_'+p.courseId;const ref=db.collection('studentCourseAccess').doc(accessId);if(status==='approved')await ref.set({userId:p.userId,courseId:p.courseId,active:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});else await ref.set({userId:p.userId,courseId:p.courseId,active:false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}await refresh()}catch(e){say(e.message,true)}}
