@@ -115,13 +115,27 @@ $('paymentsRows').innerHTML=data.payments.map(p=>`<tr><td>${esc(p.utr||p.id)}</t
 $('studentsRows').innerHTML=data.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.id)}</td><td>${s.courseApproved?'Approved':'Not approved'}</td><td><button class="btn" onclick="access('${esc(s.id)}',${!s.courseApproved})">${s.courseApproved?'Revoke':'Grant'} access</button></td></tr>`).join('');
 $('chaptersRows').innerHTML=data.chapters.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.subjectId)}</td><td>${esc(x.id)}</td><td><button class="btn red" onclick="del('courseChapters','${esc(x.id)}')">Delete</button></td></tr>`).join('');
 $('topicsRows').innerHTML=data.topics.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.chapterId)}</td><td>${esc(x.id)}</td><td><button class="btn red" onclick="del('courseTopics','${esc(x.id)}')">Delete</button></td></tr>`).join('');
-$('questionsRows').innerHTML=data.questions.map(x=>`<tr><td>${esc(x.question)}</td><td>${esc(x.answer)}</td><td>${esc(x.topicId)}</td><td><button class="btn red" onclick="del('courseQuestions','${esc(x.id)}')">Delete</button></td></tr>`).join('');
+$('questionsRows').innerHTML=data.questions.map(x=>`<tr><td>${esc(x.question)}</td><td>${esc(x.answer)}</td><td>${esc(x.topicId)}</td><td><div class="actions"><button class="btn light" onclick="editQuestion('${esc(x.id)}')">Edit</button><button class="btn red" onclick="del('courseQuestions','${esc(x.id)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4">No questions found.</td></tr>';
 $('announcementsRows').innerHTML=data.announcements.slice().sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)).map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(a.message)}</td><td>${a.createdAt?.toDate?.().toLocaleString()||'—'}</td><td><div class="actions"><button class="btn light" onclick="editAnnouncement('${esc(a.id)}')">Edit</button><button class="btn red" onclick="deleteAnnouncement('${esc(a.id)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4">No announcements yet.</td></tr>';
 fill();
 }
 async function payment(id,status){if(!confirm('Verify this UTR in your UPI app, then set status to '+status+'?'))return;try{const p=data.payments.find(x=>x.id===id);await db.collection('payments').doc(id).update({status});if(p?.userId)await db.collection('students').doc(p.userId).update({courseApproved:status==='approved'});await refresh()}catch(e){say(e.message,true)}}
 async function access(uid,v){if(!confirm((v?'Grant':'Revoke')+' course access?'))return;try{await db.collection('students').doc(uid).update({courseApproved:v});await refresh()}catch(e){say(e.message,true)}}
 async function del(c,id){if(!confirm('Delete this item?'))return;try{await db.collection(c).doc(id).delete();await refresh()}catch(e){say(e.message,true)}}
+async function editQuestion(id){
+const q=data.questions.find(x=>x.id===id);if(!q)return;
+const question=prompt('Edit question:',q.question||'');if(question===null)return;
+const answer=prompt('Edit correct answer:',q.answer||'');if(answer===null)return;
+const explanation=prompt('Edit explanation:',q.explanation||'');if(explanation===null)return;
+const orderText=prompt('Edit order number:',String(q.order??0));if(orderText===null)return;
+const activeText=prompt('Should this question be active? Type yes or no:',q.active===false?'no':'yes');if(activeText===null)return;
+const cleanQuestion=question.trim(),cleanAnswer=answer.trim(),cleanActive=activeText.trim().toLowerCase();
+if(!cleanQuestion||!cleanAnswer){alert('Question and answer cannot be empty.');return}
+if(!['yes','no'].includes(cleanActive)){alert('For Active, enter only yes or no.');return}
+const order=Number(orderText);if(!Number.isFinite(order)){alert('Order must be a valid number.');return}
+if(!confirm('Save these changes to this question?'))return;
+try{await db.collection('courseQuestions').doc(id).update({question:cleanQuestion,answer:cleanAnswer,explanation:explanation.trim(),order,active:cleanActive==='yes'});await refresh();say('Question updated successfully.')}catch(e){say(e.message,true)}
+}
 function fill(){
 const subject=$('tpSubject').value;
 $('tpChapter').innerHTML=data.chapters.filter(x=>x.subjectId===subject).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
