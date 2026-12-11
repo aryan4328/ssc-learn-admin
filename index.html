@@ -120,7 +120,22 @@ $('announcementsRows').innerHTML=data.announcements.slice().sort((a,b)=>(b.creat
 fill();
 }
 async function payment(id,status){if(!confirm('Verify this UTR in your UPI app, then set status to '+status+'?'))return;try{const p=data.payments.find(x=>x.id===id);await db.collection('payments').doc(id).update({status});if(p?.userId)await db.collection('students').doc(p.userId).update({courseApproved:status==='approved'});await refresh()}catch(e){say(e.message,true)}}
-async function access(uid,v){if(!confirm((v?'Grant':'Revoke')+' course access?'))return;try{await db.collection('students').doc(uid).update({courseApproved:v});await refresh()}catch(e){say(e.message,true)}}
+async function access(uid,v){
+if(!confirm((v?'Grant':'Revoke')+' course access?'))return;
+try{
+ if(v){
+  await db.collection('students').doc(uid).update({courseApproved:true});
+ }else{
+  // Revoke access and close any old pending payment requests together.
+  const pending=await db.collection('payments').where('userId','==',uid).where('status','==','pending').get();
+  const batch=db.batch();
+  batch.update(db.collection('students').doc(uid),{courseApproved:false});
+  pending.forEach(doc=>batch.update(doc.ref,{status:'rejected'}));
+  await batch.commit();
+ }
+ await refresh();
+}catch(e){say(e.message,true)}
+}
 async function del(c,id){if(!confirm('Delete this item?'))return;try{await db.collection(c).doc(id).delete();await refresh()}catch(e){say(e.message,true)}}
 async function editQuestion(id){
 const q=data.questions.find(x=>x.id===id);if(!q)return;
